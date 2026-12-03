@@ -1,0 +1,77 @@
+课件重建日志（由 tools/run_all.py 生成，路径已替换为相对路径）
+
+$ python tools/make_wireframes.py
+wrote state_machine
+wrote activity_list
+wrote plan
+wrote publish
+wrote enrollment
+wrote checkin
+wrote review
+wrote opportunity
+wrote agent_queue
+wireframes done -> docs/wireframes files: 9
+exit=0
+
+$ python tools/build_deck.py
+saved: deck/clawhunt-3136-activity-ops-training.pptx
+slides: 29
+exit=0
+
+$ powershell -NoProfile -ExecutionPolicy Bypass -File tools/export_pdf.ps1
+PDF_OK 1185797 bytes
+exit=0
+
+$ python tools/export_notes.py
+wrote INSTRUCTOR-NOTES.md (29 slides, 3453 note chars)
+exit=0
+
+$ python tools/verify_pptx.py
+课件校验明细 log
+文件：clawhunt-3136-activity-ops-training.pptx
+幻灯片总数：29
+PDF 页数：29
+
+[AC1] 课件总页数
+  方法：读取 PPTX 幻灯片数量
+  预期：25 至 30 页
+  实测：29 页
+  结论：PASS
+
+[AC1] 每页讲师备注
+  方法：逐页读取备注文本并按字数校验（阈值 80 字）
+  预期：29 页全部有备注
+  实测：29/29 页有备注；最短 88 字（第 18 页）
+  结论：PASS
+
+[AC2] 六种状态说明
+  方法：逐状态查找以状态名开头且不少于 80 字的正文段落
+  预期：六种状态各有一段说明
+  实测：6/6 命中：草稿(P7,102字)；已发布(P7,103字)；报名截止(P7,98字)；进行中(P8,86字)；已结束(P8,83字)；已复盘(P8,91字)
+  结论：PASS
+
+[AC3] 案例五环节
+  方法：读取案例页表格，按行首环节列校验顺序与关键动作字数
+  预期：立项、发布、签到、复盘、商机抽取齐全且顺序正确
+  实测：5/5 命中：立项(P27,46字)；发布(P27,49字)；签到(P28,46字)；复盘(P28,43字)；商机抽取(P28,44字)；顺序正确
+  结论：PASS
+
+[AC4] 八章节页与标题
+  方法：扫描章节页的章节标记，并与章节标题清单比对
+  预期：八章各有章节页，标题与目录一致
+  实测：8/8 章节页；标题一致
+  结论：PASS
+
+[AC4] 目录页码
+  方法：解析目录页的八条页码，与章节页实际页码逐一比对
+  预期：目录所列页码与章节页一致
+  实测：8/8 条页码；全部一致
+  结论：PASS
+
+汇总：6/6 项通过，总体 PASS
+PDF 页数与幻灯片页数一致
+exit=0
+
+$ python tools/security_scan.py
+扫描文件 22 个，命中 0 处
+exit=0
